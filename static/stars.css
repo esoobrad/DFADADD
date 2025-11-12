@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:300,400,700');
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  overflow: hidden;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Capa 1 – pequeñas */
+#stars {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow:
+    123px 450px #fff, 45px 1600px #fff, 375px 1900px #fff, 680px 210px #fff,
+    920px 780px #fff, 1100px 1400px #fff, 1350px 1600px #fff, 1650px 330px #fff,
+    1850px 1200px #fff, 1950px 800px #fff, 300px 900px #fff, 800px 1600px #fff,
+    1400px 1900px #fff, 1700px 400px #fff, 500px 1300px #fff, 150px 1700px #fff,
+    1800px 300px #fff, 1200px 600px #fff, 600px 200px #fff, 200px 1800px #fff,
+    1000px 1000px #fff, 1600px 1500px #fff, 1900px 1900px #fff, 1300px 400px #fff;
+  animation: animStar 60s linear infinite;
+}
+#stars:after {
+  content:"";
+  position:absolute;
+  top:2000px;
+  width:2px; height:2px;
+  background:transparent;
+  box-shadow:inherit;
+}
+
+/* Capa 2 – medianas */
+#stars2 {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow:
+    80px 900px #fff, 240px 1900px #fff, 400px 1300px #fff, 560px 700px #fff,
+    720px 100px #fff, 880px 1700px #fff, 1040px 400px #fff, 1200px 1500px #fff,
+    1360px 600px #fff, 1520px 1200px #fff, 1680px 300px #fff, 1840px 1700px #fff,
+    200px 400px #fff, 600px 1800px #fff, 1000px 800px #fff, 1400px 1600px #fff,
+    1800px 200px #fff;
+  animation: animStar 90s linear infinite;
+}
+#stars2:after {
+  content:"";
+  position:absolute;
+  top:2000px;
+  width:3px; height:3px;
+  background:transparent;
+  box-shadow:inherit;
+}
+
+/* Capa 3 – grandes */
+#stars3 {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: transparent;
+  box-shadow:
+    150px 1500px #fff, 450px 100px #fff, 750px 600px #fff, 1050px 1700px #fff,
+    1350px 300px #fff, 1650px 1300px #fff, 1950px 900px #fff, 250px 600px #fff,
+    550px 1800px #fff, 850px 1100px #fff, 1150px 400px #fff, 1450px 1900px #fff,
+    1750px 700px #fff;
+  animation: animStar 120s linear infinite;
+}
+#stars3:after {
+  content:"";
+  position:absolute;
+  top:2000px;
+  width:4px; height:4px;
+  background:transparent;
+  box-shadow:inherit;
+}
+
+/* opcional: título central */
+#title {
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  color:#fff;
+  text-align:center;
+  font-family:'Lato',sans-serif;
+  font-weight:300;
+  font-size:50px;
+  letter-spacing:10px;
+  margin-top:-60px;
+  padding-left:10px;
+}
+#title span {
+  background: -webkit-linear-gradient(white, #38495a);
+  background: linear-gradient(white, #38495a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-2000px); }
+}

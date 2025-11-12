@@ -1,0 +1,62 @@
+:root{
+  --bg-dark:#0b1119;
+  --g1:#0e5cff;   /* azul */
+  --g2:#00c07f;   /* verde SILI */
+  --g3:#7a2cff;   /* violeta */
+  --g4:#00d4ff;   /* cian */
+}
+
+/* Asegura transparencia global */
+html, body {
+  height: 100%;
+  background: transparent;
+}
+
+/* Fondo animado */
+.gradient-bg{
+  position: fixed;
+  inset: 0;
+  z-index: -1;            /* siempre detrás */
+  pointer-events: none;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.gradient-bg::before,
+.gradient-bg::after{
+  content:"";
+  position:absolute;
+  inset:-30%;
+  background:
+    radial-gradient(35% 35% at 18% 28%, var(--g1) 0%, transparent 60%),
+    radial-gradient(28% 28% at 82% 22%, var(--g2) 0%, transparent 62%),
+    radial-gradient(30% 30% at 24% 78%, var(--g3) 0%, transparent 60%),
+    radial-gradient(26% 26% at 78% 72%, var(--g4) 0%, transparent 62%);
+  filter: blur(42px) saturate(115%);
+  opacity:.65;
+  animation:bg-drift 22s ease-in-out infinite alternate;
+  will-change: transform, opacity, filter;
+}
+.gradient-bg::after{
+  inset:-40%;
+  filter: blur(62px) saturate(130%);
+  opacity:.45;
+  animation:bg-drift-2 28s ease-in-out infinite alternate;
+}
+
+@keyframes bg-drift{
+  0% { transform: translate3d(0,0,0) scale(1) }
+  50%{ transform: translate3d(-2%, -1%, 0) scale(1.06) }
+  100%{transform: translate3d(2%, 1%, 0)  scale(1.12)}
+}
+@keyframes bg-drift-2{
+  0% { transform: translate3d(0,0,0) scale(1.05) }
+  50%{ transform: translate3d(2%, 1%, 0)  scale(1.12) }
+  100%{transform: translate3d(-2%, -1%, 0) scale(1.06)}
+}
+
+/* Respeta reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .gradient-bg::before,
+  .gradient-bg::after{ animation:none; }
+}

@@ -1,0 +1,53 @@
+/* Contenedor general */
+.wizard-wrap{max-width:1000px;margin:0 auto;padding:8px 10px 30px;}
+.wizard-head{margin-bottom:12px}
+.wizard-title{margin:0;font-size:clamp(22px,3.2vw,30px);font-weight:900}
+.wizard-sub{color:#9fb3c8;margin:6px 0 12px}
+
+/* Barra de progreso */
+.wizard-progress{position:relative;background:#0b131d;border:1px solid #12202d;border-radius:14px;padding:10px 12px 12px;overflow:hidden}
+.progress-bar{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#00e0b2,#00a3ff);opacity:.14;transition:width .25s ease}
+.progress-steps{position:relative;display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.progress-steps li{font-weight:800;color:#92a9bd;opacity:.7}
+.progress-steps li.active{opacity:1;color:#dff8ff}
+.progress-steps li.current{filter:drop-shadow(0 0 10px rgba(0,255,204,.25))}
+
+/* Form wizard */
+.wizard-form{background:linear-gradient(180deg,#0b131d5d,#0a10185e);border:1px solid #12202d;border-radius:18px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.step{display:none;animation:fIn .15s ease}
+.step.active{display:block}
+@keyframes fIn{from{opacity:.3;transform:translateY(4px)} to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(200px,1fr))}
+.grid .wide{grid-column:1/-1}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+.field label{font-weight:800;display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px;border-radius:12px;border:1px solid #12202d;background:#081018;color:#eaf4ff;
+}
+.field textarea{resize:vertical}
+.req{color:#ff8a8a}
+.hint{color:#8aa2b8;font-size:.9rem}
+.invalid{border-color:#ff7676;box-shadow:0 0 0 3px rgba(255,118,118,.15)}
+
+/* Evidencia */
+.preview.hidden{display:none}
+.preview{border:1px dashed #1b3448;border-radius:12px;padding:12px;background:#081018}
+.prev-label{font-weight:800;margin-bottom:8px;color:#dfefff}
+.preview img{max-width:360px;border-radius:10px;border:1px solid #1b3448}
+.pdf-link{display:inline-block;padding:8px 10px;border-radius:8px;background:#0e2231;border:1px solid #1b3448}
+
+/* Revisión */
+.review h3{margin:0 0 8px}
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.review-grid .wide{grid-column:1/-1}
+.review-grid .sep{grid-column:1/-1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));margin:4px 0}
+
+/* Botones */
+.wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid #163246;background:#0e2231;color:#eaf4ff;font-weight:800;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,#00e0b2,#00a3ff);border-color:transparent;color:#061018}
+.btn.ghost{background:transparent}
+.hidden{display:none}

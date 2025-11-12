@@ -1,0 +1,152 @@
+/* ====================================
+   SILI · Estilos base corporativos
+   ==================================== */
+:root{
+  --bg: #0a0f14;
+  --panel: #0c1117;
+  --panel-2: #0e1620;
+  --text: #eaf4ff;
+  --muted: #a7bed3;
+  --brand: #00cc99;   /* verde corporativo */
+  --brand-2:#009e78;
+  --accent:#1b4b72;   /* azul profundo */
+  --border:#1e2a36;
+  --shadow: 0 2px 10px rgba(0,0,0,.35);
+  --shadow-strong: 0 10px 30px rgba(0,0,0,.45);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin:0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* Topbar / Brand */
+.topbar{ position: sticky; top:0; z-index:50; background: rgba(10,15,20,.85); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border); }
+.topbar-inner{ max-width: 1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:14px;}
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color: var(--text); }
+.brand-logo{
+  width:36px; height:36px; border-radius:10px; display:grid; place-content:center; font-weight:800;
+  background: linear-gradient(135deg, #0b2a3d, #0f4d5c 55%, var(--brand));
+  border:1px solid rgba(255,255,255,0.12); box-shadow: var(--shadow);
+}
+.brand-title{ font-weight:800; letter-spacing:.3px; }
+.brand-sub{ font-size:.85rem; color: var(--muted); }
+
+/* Layout general */
+.wrapper{ max-width: 1100px; margin: 18px auto; padding: 0 16px; }
+.card{
+  border:1px solid var(--border); border-radius:16px; padding:16px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2)); box-shadow: var(--shadow);
+}
+.h1{ margin:0 0 6px; font-size:1.6rem; }
+.h3{ margin:4px 0; font-size:1.2rem; font-weight:800; }
+.sub{ color: var(--muted); font-size:.95rem; }
+
+/* Botones */
+.btn{ display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+  background: #111923; color: var(--text); text-decoration:none; transition:.15s ease;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn-primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#08241e; font-weight:800; }
+.btn-secondary{ background: #15212e; color:#d8f7ef; }
+
+/* Formularios */
+label{ display:block; margin-bottom:4px; color:#cfe6ff; font-size:.92rem; }
+input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], select, textarea{
+  width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--border);
+  background:#0b131d; color: var(--text); outline:none;
+}
+textarea{ resize: vertical; }
+.actions{ display:flex; gap:10px; }
+
+/* Grid utilitario */
+.grid{ display:grid; grid-template-columns: repeat(12,1fr); gap:10px; }
+.col-12{ grid-column: span 12; } .col-9{ grid-column: span 9; } .col-6{ grid-column: span 6; }
+.col-4{ grid-column: span 4; } .col-3{ grid-column: span 3; } .col-2{ grid-column: span 2; }
+@media (max-width: 1000px){ .grid > * { grid-column: span 12; } }
+
+/* Listas */
+ul.list{ padding-left: 18px; margin: 10px 0 0; }
+ul.list li{ margin: 6px 0; color: var(--text); }
+
+/* Tablas (listas de incidentes) */
+table{ width:100%; border-collapse: collapse; }
+th, td{ text-align:left; padding:10px; border-bottom:1px solid var(--border); vertical-align: top; }
+th{ color:#cfe6ff; font-weight:700; }
+tr:hover{ background:#0f1419; }
+
+/* Footer */
+.footer{ max-width: 1100px; margin: 16px auto; padding: 6px 16px; color: var(--muted); display:flex; justify-content:space-between; }
+
+/* --- Modo SILI Protagonista --- */
+.sili-card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  background: linear-gradient(135deg, #062c3a, #00cc99);
+  color:#fff;
+  padding:30px 40px;
+  border-radius:28px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.sili-avatar {
+  width:180px;    /* antes 100px */
+  height:180px;   /* antes 100px */
+  flex-shrink:0;
+  object-fit:contain;
+  background:transparent;
+  animation: floaty 3s ease-in-out infinite;
+}
+
+/* Texto más grande */
+.sili-text {
+  flex:1;
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.6;
+}
+
+/* Botón más elegante */
+.sili-actions .btn {
+  font-size:1rem;
+  padding:12px 18px;
+  border-radius:14px;
+}
+
+/* Animación de flotación */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===== Hero centrado (sin topbar) ===== */
+.centered-hero {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+.centered-hero .page-title {
+  justify-content: center;
+}
+.centered-hero .title-underline {
+  margin: 12px auto 0;
+}
+.centered-hero .hero-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.centered-hero .btn {
+  padding: 10px 18px;
+  font-weight: 600;
+  border-radius: 12px;
+}
